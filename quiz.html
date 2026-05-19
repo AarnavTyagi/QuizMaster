@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quiz in progress — QuizMaster" />
+  <title>Quiz — QuizMaster</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body class="quiz-page">
+
+  <!-- NAVBAR (minimal during quiz) -->
+  <nav class="navbar navbar-quiz" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="QuizMaster Home">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">QuizMaster</span>
+      </a>
+      <button class="btn btn-ghost btn-sm" id="quitQuizBtn" aria-label="Quit quiz and return to topics">
+        ✕ Quit Quiz
+      </button>
+    </div>
+  </nav>
+
+  <!-- LOADING STATE -->
+  <div class="quiz-loading" id="quizLoading" role="status" aria-live="polite">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <p>Fetching questions…</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div class="quiz-error hidden" id="quizError" role="alert">
+    <div class="error-icon" aria-hidden="true">⚠️</div>
+    <h2>Couldn't Load Questions</h2>
+    <p id="errorMessage">There was a problem connecting to the quiz server. Please check your internet connection.</p>
+    <div class="error-actions">
+      <button class="btn btn-primary" id="retryBtn">Try Again</button>
+      <a href="topics.html" class="btn btn-ghost">Back to Topics</a>
+    </div>
+  </div>
+
+  <!-- MAIN QUIZ ARENA -->
+  <main class="quiz-arena hidden" id="quizArena" aria-label="Quiz arena">
+
+    <!-- QUIZ HEADER: Progress + Timer -->
+    <div class="quiz-header-bar">
+      <div class="container quiz-header-inner">
+        <div class="quiz-meta">
+          <span class="quiz-topic-tag" id="quizTopicTag" aria-label="Topic">—</span>
+          <span class="quiz-diff-tag" id="quizDiffTag" aria-label="Difficulty">—</span>
+        </div>
+        <div class="quiz-progress-info" aria-live="polite">
+          Question <span id="currentQNum">1</span> of <span id="totalQNum">10</span>
+        </div>
+        <div class="quiz-timer-wrap" role="timer" aria-label="Time remaining">
+          <div class="timer-ring" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="60" height="60">
+              <circle class="timer-ring-bg" cx="30" cy="30" r="25" />
+              <circle class="timer-ring-fill" id="timerRingFill" cx="30" cy="30" r="25" />
+            </svg>
+          </div>
+          <span class="timer-display" id="timerDisplay" aria-atomic="true">30</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="quiz-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%"></div>
+    </div>
+
+    <!-- QUESTION CARD -->
+    <div class="container quiz-container">
+      <div class="question-card" id="questionCard" aria-live="polite" aria-atomic="true">
+        <p class="question-number" id="questionNumberLabel" aria-hidden="true">Q1</p>
+        <h2 class="question-text" id="questionText">Loading question…</h2>
+        <div class="options-grid" id="optionsGrid" role="group" aria-label="Answer options">
+          <!-- Options injected by JS -->
+        </div>
+      </div>
+
+      <!-- FEEDBACK BANNER (shown after answering) -->
+      <div class="feedback-banner hidden" id="feedbackBanner" role="alert" aria-live="assertive">
+        <div class="feedback-icon" id="feedbackIcon" aria-hidden="true"></div>
+        <div class="feedback-text">
+          <p class="feedback-result" id="feedbackResult"></p>
+          <p class="feedback-correct" id="feedbackCorrect"></p>
+        </div>
+      </div>
+
+      <!-- NAV BUTTON -->
+      <div class="quiz-nav-row">
+        <button class="btn btn-primary btn-large btn-next hidden" id="nextBtn">
+          <span id="nextBtnLabel">Next Question</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- SCORE TRACKER (live) -->
+      <div class="live-score-bar" aria-label="Current score">
+        Score: <strong id="liveScore">0</strong> / <span id="livePossible">0</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- QUIT CONFIRMATION MODAL -->
+  <div class="modal-overlay hidden" id="quitModal" role="dialog" aria-modal="true" aria-labelledby="quitModalTitle">
+    <div class="modal-box">
+      <h3 id="quitModalTitle">Quit Quiz?</h3>
+      <p>Your progress will be lost. Are you sure you want to quit?</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmQuitBtn">Yes, Quit</button>
+        <button class="btn btn-ghost" id="cancelQuitBtn">Keep Playing</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

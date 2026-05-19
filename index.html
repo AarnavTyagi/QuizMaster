@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QuizMaster - Interactive MCQ Quiz Application" />
+  <title>QuizMaster — Test Your Knowledge</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="QuizMaster Home">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">QuizMaster</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="topics.html" class="nav-link">Topics</a></li>
+        <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <a href="topics.html" class="btn btn-primary nav-cta">Start Quiz</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MOBILE MENU ===== -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+    <ul role="list">
+      <li><a href="index.html" class="mobile-link">Home</a></li>
+      <li><a href="topics.html" class="mobile-link">Topics</a></li>
+      <li><a href="leaderboard.html" class="mobile-link">Leaderboard</a></li>
+      <li><a href="about.html" class="mobile-link">About</a></li>
+      <li><a href="topics.html" class="btn btn-primary" style="display:inline-block;margin-top:1rem;">Start Quiz</a></li>
+    </ul>
+  </div>4444444444444444444444444'
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" aria-label="Hero section">
+    <div class="hero-bg-shapes" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span> Live Quiz Platform
+      </div>
+      <h1 class="hero-title">
+        Challenge Your<br/>
+        <span class="title-highlight">Knowledge.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Dive into curated quizzes across Science, Math, History, Geography & more. 
+        Real questions, real scores, real growth.
+      </p>
+      <div class="hero-actions">
+        <a href="topics.html" class="btn btn-primary btn-large">
+          <span>Start Quiz</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost btn-large">How It Works</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Platform statistics">
+        <div class="stat-item" role="listitem">
+          <span class="stat-number" id="statQuestions">50+</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-number">5</span>
+          <span class="stat-label">Topics</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Difficulty Levels</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="quiz-card-preview">
+        <div class="preview-header">
+          <span class="preview-topic-badge">Science</span>
+          <span class="preview-timer">⏱ 0:30</span>
+        </div>
+        <p class="preview-question">What is the speed of light in a vacuum?</p>
+        <div class="preview-options">
+          <div class="preview-opt">A. 300,000 km/s</div>
+          <div class="preview-opt correct">B. 299,792 km/s ✓</div>
+          <div class="preview-opt">C. 150,000 km/s</div>
+          <div class="preview-opt">D. 500,000 km/s</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Simple Process</p>
+        <h2 class="section-title" id="how-title">How It Works</h2>
+      </div>
+      <div class="steps-grid" role="list">
+        <article class="step-card" role="listitem">
+          <div class="step-number" aria-label="Step 1">01</div>
+          <div class="step-icon" aria-hidden="true">🎯</div>
+          <h3 class="step-title">Pick a Topic</h3>
+          <p class="step-desc">Choose from Science, Math, History, Geography, or Technology.</p>
+        </article>
+        <article class="step-card" role="listitem">
+          <div class="step-number" aria-label="Step 2">02</div>
+          <div class="step-icon" aria-hidden="true">⚡</div>
+          <h3 class="step-title">Select Difficulty</h3>
+          <p class="step-desc">Easy, Medium, or Hard — you decide the challenge level.</p>
+        </article>
+        <article class="step-card" role="listitem">
+          <div class="step-number" aria-label="Step 3">03</div>
+          <div class="step-icon" aria-hidden="true">📝</div>
+          <h3 class="step-title">Answer Questions</h3>
+          <p class="step-desc">10 questions with a live countdown timer per question.</p>
+        </article>
+        <article class="step-card" role="listitem">
+          <div class="step-number" aria-label="Step 4">04</div>
+          <div class="step-icon" aria-hidden="true">🏆</div>
+          <h3 class="step-title">See Your Score</h3>
+          <p class="step-desc">Get instant feedback and a detailed results breakdown.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOPIC PREVIEW ===== -->
+  <section class="topics-preview" aria-labelledby="topics-preview-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Quiz Categories</p>
+        <h2 class="section-title" id="topics-preview-title">Explore Topics</h2>
+      </div>
+      <div class="topics-grid" role="list">
+        <a href="topics.html?topic=science" class="topic-card" role="listitem" aria-label="Science quiz">
+          <div class="topic-emoji" aria-hidden="true">🔬</div>
+          <h3 class="topic-name">Science</h3>
+          <p class="topic-desc">Physics, Chemistry, Biology & more</p>
+          <span class="topic-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="topics.html?topic=math" class="topic-card" role="listitem" aria-label="Mathematics quiz">
+          <div class="topic-emoji" aria-hidden="true">🧮</div>
+          <h3 class="topic-name">Mathematics</h3>
+          <p class="topic-desc">Algebra, Geometry, Calculus</p>
+          <span class="topic-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="topics.html?topic=history" class="topic-card" role="listitem" aria-label="History quiz">
+          <div class="topic-emoji" aria-hidden="true">🏛️</div>
+          <h3 class="topic-name">History</h3>
+          <p class="topic-desc">World events, civilizations & leaders</p>
+          <span class="topic-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="topics.html?topic=geography" class="topic-card" role="listitem" aria-label="Geography quiz">
+          <div class="topic-emoji" aria-hidden="true">🌍</div>
+          <h3 class="topic-name">Geography</h3>
+          <p class="topic-desc">Countries, capitals & landscapes</p>
+          <span class="topic-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="topics.html?topic=technology" class="topic-card topic-card--featured" role="listitem" aria-label="Technology quiz">
+          <div class="topic-emoji" aria-hidden="true">💻</div>
+          <h3 class="topic-name">Technology</h3>
+          <p class="topic-desc">Computers, AI, Internet & coding</p>
+          <span class="topic-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:3rem;">
+        <a href="topics.html" class="btn btn-primary btn-large">Browse All Topics</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">QuizMaster</span>
+        <p class="footer-tagline">Knowledge is power. Test yours.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="topics.html">Topics</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About</a>
+      </nav>
+      <p class="footer-copy">© 2026 QuizMaster. Built for Front End Engineering – Chitkara University.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Select a quiz topic and difficulty on QuizMaster" />
+  <title>Choose Topic — QuizMaster</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="QuizMaster Home">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">QuizMaster</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="topics.html" class="nav-link active">Topics</a></li>
+        <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <a href="topics.html" class="btn btn-primary nav-cta">Start Quiz</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+    <ul role="list">
+      <li><a href="index.html" class="mobile-link">Home</a></li>
+      <li><a href="topics.html" class="mobile-link">Topics</a></li>
+      <li><a href="leaderboard.html" class="mobile-link">Leaderboard</a></li>
+      <li><a href="about.html" class="mobile-link">About</a></li>
+    </ul>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-main" id="main-content">
+    <div class="page-header-section">
+      <div class="container">
+        <h1 class="page-title">Choose Your Quiz</h1>
+        <p class="page-subtitle">Select a topic and difficulty to get started</p>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- STEP 0: PLAYER NAME -->
+      <section class="setup-section" aria-labelledby="name-section-title">
+        <div class="setup-step-label">
+          <span class="step-badge">Step 1</span>
+          <h2 id="name-section-title">Enter Your Name</h2>
+        </div>
+        <div class="name-entry-wrap">
+          <div class="name-input-group">
+            <span class="name-input-icon" aria-hidden="true">👤</span>
+            <input
+              type="text"
+              id="playerNameField"
+              class="name-input-large"
+              placeholder="Type your name here…"
+              maxlength="24"
+              autocomplete="given-name"
+              aria-label="Your name for the leaderboard"
+              aria-required="true"
+            />
+          </div>
+          <p class="name-hint" id="nameHint" aria-live="polite">
+            Your name will automatically appear on the leaderboard after the quiz. ✨
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 1: TOPIC SELECTION -->
+      <section class="setup-section" aria-labelledby="topic-section-title">
+        <div class="setup-step-label">
+          <span class="step-badge">Step 2</span>
+          <h2 id="topic-section-title">Select a Topic</h2>
+        </div>
+        <div class="topics-select-grid" id="topicsGrid" role="radiogroup" aria-label="Quiz topics">
+          <button class="topic-select-card" data-topic="9" data-name="General Knowledge" role="radio" aria-checked="false">
+            <div class="tsc-emoji" aria-hidden="true">🧠</div>
+            <div class="tsc-info">
+              <h3>General Knowledge</h3>
+              <p>Mixed trivia for all ages</p>
+            </div>
+          </button>
+          <button class="topic-select-card" data-topic="17" data-name="Science & Nature" role="radio" aria-checked="false">
+            <div class="tsc-emoji" aria-hidden="true">🔬</div>
+            <div class="tsc-info">
+              <h3>Science & Nature</h3>
+              <p>Physics, Biology, Chemistry</p>
+            </div>
+          </button>
+          <button class="topic-select-card" data-topic="19" data-name="Mathematics" role="radio" aria-checked="false">
+            <div class="tsc-emoji" aria-hidden="true">🧮</div>
+            <div class="tsc-info">
+              <h3>Mathematics</h3>
+              <p>Numbers, logic & proofs</p>
+            </div>
+          </button>
+          <button class="topic-select-card" data-topic="23" data-name="History" role="radio" aria-checked="false">
+            <div class="tsc-emoji" aria-hidden="true">🏛️</div>
+            <div class="tsc-info">
+              <h3>History</h3>
+              <p>World events & civilizations</p>
+            </div>
+          </button>
+          <button class="topic-select-card" data-topic="22" data-name="Geography" role="radio" aria-checked="false">
+            <div class="tsc-emoji" aria-hidden="true">🌍</div>
+            <div class="tsc-info">
+              <h3>Geography</h3>
+              <p>Countries, capitals & maps</p>
+            </div>
+          </button>
+          <button class="topic-select-card" data-topic="18" data-name="Computers" role="radio" aria-checked="false">
+            <div class="tsc-emoji" aria-hidden="true">💻</div>
+            <div class="tsc-info">
+              <h3>Technology</h3>
+              <p>Computers, AI & the web</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: DIFFICULTY -->
+      <section class="setup-section" aria-labelledby="diff-section-title">
+        <div class="setup-step-label">
+          <span class="step-badge">Step 3</span>
+          <h2 id="diff-section-title">Choose Difficulty</h2>
+        </div>
+        <div class="difficulty-grid" id="difficultyGrid" role="radiogroup" aria-label="Difficulty levels">
+          <button class="diff-card diff-easy" data-difficulty="easy" role="radio" aria-checked="false">
+            <span class="diff-icon" aria-hidden="true">🌱</span>
+            <span class="diff-name">Easy</span>
+            <span class="diff-desc">Beginner level</span>
+          </button>
+          <button class="diff-card diff-medium" data-difficulty="medium" role="radio" aria-checked="false">
+            <span class="diff-icon" aria-hidden="true">🔥</span>
+            <span class="diff-name">Medium</span>
+            <span class="diff-desc">Intermediate level</span>
+          </button>
+          <button class="diff-card diff-hard" data-difficulty="hard" role="radio" aria-checked="false">
+            <span class="diff-icon" aria-hidden="true">💀</span>
+            <span class="diff-name">Hard</span>
+            <span class="diff-desc">Expert level</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: TIMER SETTING -->
+      <section class="setup-section" aria-labelledby="timer-section-title">
+        <div class="setup-step-label">
+          <span class="step-badge">Step 4</span>
+          <h2 id="timer-section-title">Time Per Question</h2>
+        </div>
+        <div class="timer-grid" id="timerGrid" role="radiogroup" aria-label="Timer options">
+          <button class="timer-card" data-time="15" role="radio" aria-checked="false">
+            <span class="timer-seconds">15s</span>
+            <span class="timer-label">Quick</span>
+          </button>
+          <button class="timer-card" data-time="30" role="radio" aria-checked="false">
+            <span class="timer-seconds">30s</span>
+            <span class="timer-label">Standard</span>
+          </button>
+          <button class="timer-card" data-time="60" role="radio" aria-checked="false">
+            <span class="timer-seconds">60s</span>
+            <span class="timer-label">Relaxed</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SUMMARY + START -->
+      <div class="setup-summary" id="setupSummary" aria-live="polite">
+        <div class="summary-items">
+          <div class="summary-item">
+            <span class="summary-label">Player</span>
+            <span class="summary-value" id="sumName">Not entered</span>
+          </div>
+          <div class="summary-item" id="summaryTopic">
+            <span class="summary-label">Topic</span>
+            <span class="summary-value" id="sumTopic">Not selected</span>
+          </div>
+          <div class="summary-item" id="summaryDiff">
+            <span class="summary-label">Difficulty</span>
+            <span class="summary-value" id="sumDiff">Not selected</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Timer</span>
+            <span class="summary-value" id="sumTimer">Not selected</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-large btn-start" id="startQuizBtn" disabled aria-disabled="true">
+          <span id="startBtnText">Complete Setup to Start</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">QuizMaster</span>
+        <p class="footer-tagline">Knowledge is power. Test yours.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="topics.html">Topics</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About</a>
+      </nav>
+      <p class="footer-copy">© 2026 QuizMaster. Built for Front End Engineering – Chitkara University.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/topics.js"></script>
+</body>
+</html>

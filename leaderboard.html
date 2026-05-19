@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Leaderboard — Top scores on QuizMaster" />
+  <title>Leaderboard — QuizMaster</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="QuizMaster Home">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">QuizMaster</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="topics.html" class="nav-link">Topics</a></li>
+        <li><a href="leaderboard.html" class="nav-link active">Leaderboard</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+      <a href="topics.html" class="btn btn-primary nav-cta">New Quiz</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+    <ul role="list">
+      <li><a href="index.html" class="mobile-link">Home</a></li>
+      <li><a href="topics.html" class="mobile-link">Topics</a></li>
+      <li><a href="leaderboard.html" class="mobile-link">Leaderboard</a></li>
+      <li><a href="about.html" class="mobile-link">About</a></li>
+    </ul>
+  </div>
+
+  <main class="page-main">
+    <div class="page-header-section">
+      <div class="container">
+        <h1 class="page-title">🏆 Leaderboard</h1>
+        <p class="page-subtitle">Top performers across all topics</p>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- TOP 3 PODIUM -->
+      <section class="podium-section" aria-label="Top 3 players" id="podiumSection">
+        <div class="podium" id="podiumDisplay">
+          <!-- Injected by leaderboard.js -->
+          <div class="podium-empty" id="podiumEmpty">No scores yet. Be the first!</div>
+        </div>
+      </section>
+
+      <!-- FULL TABLE -->
+      <section class="leaderboard-table-section" aria-labelledby="lbTableTitle">
+        <div class="lb-table-header">
+          <h2 id="lbTableTitle">All Scores</h2>
+          <button class="btn btn-danger btn-sm" id="clearLbBtn" aria-label="Clear all leaderboard data">
+            🗑 Clear All
+          </button>
+        </div>
+
+        <div class="lb-table-wrap">
+          <table class="lb-table" role="table" aria-label="Leaderboard scores">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Player</th>
+                <th scope="col">Topic</th>
+                <th scope="col">Difficulty</th>
+                <th scope="col">Score</th>
+                <th scope="col">%</th>
+                <th scope="col">Date</th>
+                <th scope="col">💡 Improvement Tip</th>
+              </tr>
+            </thead>
+            <tbody id="lbTableBody">
+              <!-- Injected by leaderboard.js -->
+            </tbody>
+          </table>
+          <p class="lb-empty hidden" id="lbEmpty">No scores saved yet. Complete a quiz to appear here!</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- CLEAR CONFIRM MODAL -->
+  <div class="modal-overlay hidden" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-box">
+      <h3 id="clearModalTitle">Clear Leaderboard?</h3>
+      <p>This will permanently delete all saved scores. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmClearBtn">Yes, Clear</button>
+        <button class="btn btn-ghost" id="cancelClearBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">QuizMaster</span>
+        <p class="footer-tagline">Knowledge is power. Test yours.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="topics.html">Topics</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About</a>
+      </nav>
+      <p class="footer-copy">© 2026 QuizMaster. Built for Front End Engineering – Chitkara University.</p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>
